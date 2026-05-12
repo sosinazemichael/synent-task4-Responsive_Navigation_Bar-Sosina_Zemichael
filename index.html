@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SweetEthiopia | Luxury Artisan Bakery</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #5d2e0a;
+      --accent: #d2691e;
+      --gold: #c5a059;
+      --bg: #fffaf7;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* GLASSMORPHISM NAVBAR */
+    header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 2000;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(28px, 4vw, 38px);
+      color: var(--primary);
+    }
+
+    /* RESPONSIVE NAV MENU */
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .menu-btn {
+      display: none;
+      cursor: pointer;
+      font-size: 24px;
+      color: var(--primary);
+    }
+
+    /* DIFFERENT HERO SECTION (SPLIT DESIGN) */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 90vh;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      flex: 1;
+      padding: 5% 8%;
+      min-width: 350px;
+    }
+
+    .hero-image {
+      flex: 1;
+      height: 90vh;
+      min-width: 350px;
+      background: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=1200') center/cover;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 70px);
+      line-height: 1.1;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 30px;
+      border-left: 3px solid var(--gold);
+      padding-left: 20px;
+    }
+
+    .cta-btn {
+      padding: 18px 40px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent);
+      transform: scale(1.05);
+    }
+
+    /* RESPONSIVE PRODUCT GRID */
+    .products {
+      padding: 100px 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      margin-bottom: 60px;
+      font-style: italic;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 0 50px 0 50px; /* Unique shape */
+      overflow: hidden;
+      box-shadow: 20px 20px 60px #d9d4d1, -20px -20px 60px #ffffff;
+      transition: 0.3s;
+    }
+
+    .card:hover { transform: translateY(-10px); }
+
+    .card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .card-body { padding: 30px; text-align: center; }
+
+    /* MOBILE BREAKPOINTS */
+    @media (max-width: 992px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        position: fixed;
+        right: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: white;
+        width: 100%;
+        text-align: center;
+        padding: 40px;
+        transition: 0.4s;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+      }
+      .nav-links.active { right: 0; }
+      .hero-image { height: 400px; }
+    }
+
+    footer {
+      background: var(--primary);
+      color: white;
+      padding: 60px 5%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="logo-group">
+        <span class="logo-text">SweetEthiopia</span>
+      </a>
+
+      <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">The Menu</a></li>
+        <li><a href="#">Our Heritage</a></li>
+        <li><a href="#">Location</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Traditional Soul, <br><span style="color:var(--gold)">Modern Taste.</span></h1>
+      <p>From the highlands of Ethiopia to your table. Experience the unique fusion of local honey, organic spices, and world-class pastry art.</p>
+      <button class="cta-btn">Reserve Your Treats</button>
+    </div>
+    <div class="hero-image"></div>
+  </section>
+
+  <section class="products">
+    <h2 class="section-title">Signature Selections</h2>
+    <div class="grid">
+      <!-- Card 1 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&q=80&w=800" alt="Honey Cake">
+        <div class="card-body">
+          <h3>Ethiopian Honey Cake</h3>
+          <p>Rich sponge infused with Teff-flour notes and pure organic honey.</p>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&q=80&w=800" alt="Cupcakes">
+        <div class="card-body">
+          <h3>Spiced Cupcakes</h3>
+          <p>Cardamom and cinnamon whipped frosting over velvet cake.</p>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=800" alt="Buna">
+        <div class="card-body">
+          <h3>The Ritual Coffee</h3>
+          <p>Freshly roasted Arabica served with house-made traditional biscuits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 SweetEthiopia Luxury Bakery<br>Hand-baked with love in Addis Ababa</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>
